@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How it Works | TruthSeeker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased">
+
+    <!-- Navbar -->
+    <header class="glass-header sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 group">
+                <div
+                    class="bg-brand-600 text-white p-1.5 rounded-lg shadow-sm group-hover:bg-brand-700 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h1 class="text-xl font-bold text-slate-900 tracking-tight">
+                    Truth<span class="text-brand-600">Seeker</span>
+                </h1>
+            </a>
+            <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-500">
+                <a href="/how-it-works" class="text-brand-600 font-semibold">How it Works</a>
+                <a href="/about-models" class="hover:text-brand-600 transition-colors">About Models</a>
+                <a href="https://github.com/adityapaswan568/AI-News-Fact-Checker" target="_blank"
+                    class="hover:text-brand-600 transition-colors">GitHub</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-12 max-w-4xl">
+        <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6 font-serif">How TruthSeeker Works</h1>
+        <p class="text-lg text-slate-600 mb-12">We use advanced natural language processing to decode the hidden
+            patterns in news articles.</p>
+
+        <div class="space-y-12">
+            <!-- Step 1 -->
+            <div class="flex flex-col md:flex-row gap-8 items-start">
+                <div
+                    class="flex-shrink-0 bg-brand-100 text-brand-600 font-bold text-xl w-12 h-12 rounded-full flex items-center justify-center">
+                    1</div>
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Input Processing</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        When you provide a URL, our backend (Python/Flask) uses <strong>BeautifulSoup</strong> to scrape
+                        the main body content, stripping away ads and navigation to focus purely on the journalistic
+                        text.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="flex flex-col md:flex-row gap-8 items-start">
+                <div
+                    class="flex-shrink-0 bg-brand-100 text-brand-600 font-bold text-xl w-12 h-12 rounded-full flex items-center justify-center">
+                    2</div>
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Credibility Analysis (BART-NLI)</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        The text is sent to Hugging Face's Inference API. We use a <strong>Zero-Shot
+                            Classification</strong> technique with the <code>facebook/bart-large-mnli</code> model.
+                        <br><br>
+                        We ask the model to determine if the text aligns more with the concept of "reliable news" or
+                        "unreliable fake news". The confidence core (0-100) becomes your Truth Score.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="flex flex-col md:flex-row gap-8 items-start">
+                <div
+                    class="flex-shrink-0 bg-brand-100 text-brand-600 font-bold text-xl w-12 h-12 rounded-full flex items-center justify-center">
+                    3</div>
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Bias Detection (RoBERTa)</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Simultaneously, we analyze the sentiment using
+                        <code>cardiffnlp/twitter-roberta-base-sentiment</code>.
+                        In our heuristic:
+                    <ul class="list-disc pl-5 mt-2 space-y-1">
+                        <li><strong>Negative Sentiment</strong> often correlates with critical/left-leaning phrasing in
+                            certain contexts.</li>
+                        <li><strong>Positive Sentiment</strong> often correlates with supportive/right-leaning phrasing.
+                        </li>
+                    </ul>
+                    <span class="text-sm italic text-slate-500 block mt-2">*Note: This is a hackathon approximation.
+                        Real political bias detection requires specialized datasets.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-auto py-8 text-center text-slate-400 text-sm border-t border-slate-200 bg-white">
+        <p>Built with <span class="text-red-400">&hearts;</span> by TruthSeeker Team.</p>
+    </footer>
+
+</body>
+
+</html>

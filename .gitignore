@@ -1,0 +1,89 @@
+# Environment Variables & API Keys
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Hugging Face API Key
+HF_TOKEN
+hf_token.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Secrets & Credentials
+.aws/
+.ssh/
+credentials.json
+secrets.json
+config.json
+*.pem
+*.key
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# TestSprite Testing Folders
+testsprite_tests/
+testsprite*/
+tests/
+test_results/
+.testsprite/
+.requirements.txt/
